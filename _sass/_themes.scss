@@ -337,14 +337,14 @@ html[data-theme-setting="light"] {
 #navbar .nav-link {
   opacity: 0.85;
 }
-// Taller band and a larger name, set in one weight.
+// Taller band and a larger name in regular weight.
 #navbar.navbar {
   padding-top: 0.85rem;
   padding-bottom: 0.85rem;
 }
 #navbar .navbar-brand .brand-name {
   font-size: 1.45rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.01em;
 }
 #navbar .nav-link {
@@ -1130,4 +1130,15 @@ body {
   white-space: normal;
   line-height: 1.35;
   max-width: 100%;
+}
+
+// Project panels written as labelled bullet lists (same rhythm as the paper summaries).
+.post article .project-detail-text p:has(+ ul) {
+  margin-bottom: 0.2rem;
+}
+.post article .project-detail-text ul {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+  padding-left: 1.1rem;
+  list-style: disc;
 }

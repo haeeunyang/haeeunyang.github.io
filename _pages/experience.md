@@ -76,7 +76,7 @@ nav_order: 4
           {% if has_detail %}
             <div class="expand-panel" id="{{ panel_id }}">
               <div class="expand-panel-inner">
-                {% if e.details %}<p class="project-detail-text">{{ e.details }}</p>{% endif %}
+                {% if e.details %}<div class="project-detail-text">{{ e.details | markdownify }}</div>{% endif %}
                 {% if e.image %}
                   <figure class="project-figure">
                     <a href="{{ e.image | relative_url }}" target="_blank" rel="noopener" title="Open full size">

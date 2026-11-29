@@ -19,7 +19,7 @@ cv:
         period: 2025 – 2027 (expected)
         highlights:
           - 'Advisor: <a href="https://gsb.snu.ac.kr/en/faculty?major=1&idx=2921" target="_blank" rel="noopener">Prof. Wooje Cho</a>'
-          - "Thesis: “When Do Strategic Alliances Matter for Firms’ Data Breach Risk? The Role of R&D Alliances”"
+          - 'Thesis: <a href="/research/#yang2026alliances">“When Do Strategic Alliances Matter for Firms’ Data Breach Risk? The Role of R&amp;D Alliances”</a>'
 
       - studyType: Sookmyung Women's University
         institution: B.E. in Software Convergence & B.B.A. in Business Administration (Double Major)
@@ -74,10 +74,27 @@ cv:
         summary: Industry–Academia Project, IT and Business Innovation, Sookmyung Women's University
         date: 2026-11
         period: Fall 2026
-        image: /assets/img/projects/rag-architecture.svg
-        detail_label: View system overview
-        image_caption: "System overview: for each question, relevant passages are (1) retrieved from the indexed documents with hybrid vector and keyword search, (2) added to the prompt with the question, and (3) used by the LLM to generate an answer, which is checked for numeric grounding and sensitive terms and returned with its sources."
-        image_alt: "Retrieval-augmented generation diagram. Documents are chunked and embedded into a knowledge base with vector and keyword indexes. A question goes to hybrid search, which returns the top-k passages; the question and the passages form one prompt; an LLM with a calculation tool generates the answer, returned with cited sources after numeric and sensitive-term checks."
+        image: /assets/img/projects/rag-hybrid-retrieval.svg
+        detail_label: View retrieval design & results
+        image_caption: "Hybrid retrieval: keyword (BM25) and semantic (multilingual embedding) rankings are fused, and the top 8 passages go to the LLM."
+        image_alt: "Diagram of hybrid retrieval. A Korean or English question is searched with BM25 keyword search and with a multilingual embedding model (Qwen3-Embedding-0.6B) over an offline vector index; each returns its top 50 passages. Weighted reciprocal rank fusion scores each passage as 0.7 over 10 plus its BM25 rank plus 1 over 10 plus its vector rank, keeps at most two passages per source, and sends the top 8 to the LLM, which answers with sources. If vector search fails, BM25 alone is used."
+        details: |
+          **Why hybrid**
+          - Keyword search (BM25) matches exact technical terms but did poorly on Korean questions (recall@8 0.57 vs 0.88 for English).
+          - Multilingual embeddings match meaning across languages; BM25 still rescues passages that hinge on a specific term.
+
+          **How the two are combined**
+          - Each method returns its top 50 passages; weighted reciprocal rank fusion scores a passage as 0.7 / (10 + BM25 rank) + 1 / (10 + vector rank).
+          - At most two passages per source are kept, and the top 8 go to the LLM. If vector search fails, BM25 alone is used.
+          - Three multilingual embedding models and the fusion weights were tuned on a development set; the held-out test set was run once.
+
+          **Results (held-out test, 30 questions, recall@8)**
+          - All questions: 0.699 (BM25) → 0.877 (hybrid).
+          - Korean questions: 0.510 → 0.871; English stayed level (0.889 → 0.883).
+
+          **Rerankers**
+          - A cross-encoder reranker raised retrieval accuracy on the development set (page@8 0.84 → 0.94), but in LLM answers the share of citations to the correct source rose only from 0.73 to 0.77.
+          - Retrieval metrics alone overstate the gain, so answers were measured separately.
         highlights:
           - Built hybrid retrieval (multilingual embeddings + BM25, weighted rank fusion) for a Korean–English chatbot on power-plant engineering literature.
           - Evaluated embedding models and rerankers; retrieval gains overstated answer-quality gains.
@@ -170,3 +187,10 @@ cv:
         keywords: Studies in Information System (G), Economics of Information Systems (G), Seminar on Quantitative IS Paper Writing (G), Organization and Information Systems Seminar (G)
       - name: Business Analytics
         keywords: Social Network Analysis for Business Excellence, Introduction to Business Analytics, Business Data Analysis 1, Consumer Statistical Analysis
+
+    # Shown on the Education page under Coursework, as in the PDF CV.
+    Skills:
+      - name: Programming
+        keywords: Python, R, Stata, SQL, C, Java, HTML
+      - name: Languages
+        keywords: Korean (Native), English (Fluent)

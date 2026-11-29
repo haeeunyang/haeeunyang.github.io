@@ -25,4 +25,12 @@
       });
     });
   });
+  // A link such as /research/#yang2026alliances opens that entry's panel on arrival.
+  if (location.hash) {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.classList.contains("expandable")) {
+      setOpen(target, true);
+      target.scrollIntoView({ block: "start" });
+    }
+  }
 })();

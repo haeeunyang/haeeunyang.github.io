@@ -7,7 +7,7 @@ nav: true
 nav_order: 3
 ---
 
-<!-- Entries come from the Education, Awards and Coursework sections of _data/cv.yml, rendered with the theme's CV templates (Coursework as a category / course list). -->
+<!-- Entries come from the Education, Awards, Coursework and Skills sections of _data/cv.yml, rendered with the theme's CV templates (Coursework as a category / course list). -->
 <div class="cv">
   <div class="card mt-3 p-3">
     <h3 class="card-title font-weight-medium">Degrees</h3>
@@ -30,5 +30,15 @@ nav_order: 3
       {% endfor %}
     </dl>
     <p class="coursework-note">(G) = graduate-level course</p>
+  </div>
+
+  <div class="card mt-3 p-3">
+    <h3 class="card-title font-weight-medium">Skills</h3>
+    <dl class="coursework">
+      {% for e in site.data.cv.cv.sections.Skills %}
+        <dt>{{ e.name }}</dt>
+        <dd>{{ e.keywords }}</dd>
+      {% endfor %}
+    </dl>
   </div>
 </div>
