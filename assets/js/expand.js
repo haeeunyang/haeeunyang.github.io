@@ -12,9 +12,33 @@
     });
   }
   document.querySelectorAll(".expandable").forEach(function (entry) {
+    // Papers: the panel opened last moves right under the buttons (Summary, Abstract, Bib), so it is never pushed out of view.
+    var links = entry.querySelector(".links");
+    function bringUp(panel) {
+      if (links && panel) links.after(panel);
+    }
     entry.querySelectorAll("[data-expand]").forEach(function (toggle) {
       toggle.addEventListener("click", function () {
-        setOpen(entry, !entry.classList.contains("is-open"));
+        var open = !entry.classList.contains("is-open");
+        if (open) bringUp(entry.querySelector(".expand-panel"));
+        setOpen(entry, open);
+      });
+    });
+    var panelLinks = entry.querySelectorAll(".links a.abstract, .links a.bibtex");
+    function panelFor(link) {
+      return entry.querySelector(link.classList.contains("bibtex") ? ".bibtex.hidden" : ".abstract.hidden");
+    }
+    panelLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        bringUp(panelFor(link));
+        // The theme toggles the panel in its own handler; mark each button open/closed after it has run.
+        setTimeout(function () {
+          panelLinks.forEach(function (l) {
+            var isOpen = panelFor(l).classList.contains("open");
+            l.classList.toggle("is-open", isOpen);
+            l.setAttribute("aria-expanded", String(isOpen));
+          });
+        });
       });
     });
     // "Hide details" at the bottom of an open panel: collapse and bring the entry back into view.

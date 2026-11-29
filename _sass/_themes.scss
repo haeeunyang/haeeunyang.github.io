@@ -207,13 +207,6 @@ html[data-theme-setting="light"] {
   color: var(--global-theme-color);
 }
 
-// Site-local addition: fill the Abstract button with the theme color while its abstract is open.
-.publications .links:has(~ div.abstract.open) a.abstract {
-  background-color: var(--global-theme-color);
-  border-color: var(--global-theme-color);
-  color: var(--global-bg-color) !important;
-}
-
 // Site-local addition: CV page buttons.
 .cv-actions .btn {
   padding: 0.35rem 1rem;
@@ -828,11 +821,60 @@ body {
 .publications ol.bibliography li div.abstract.hidden.open {
   border: 1px solid color-mix(in srgb, var(--global-text-color) 30%, transparent) !important;
 }
-.paper-description {
-  margin-top: 0.35rem;
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--global-text-color) 80%, var(--global-bg-color));
+// Paper buttons (Summary, Abstract, Bib, DOI) and the Experience project Details button. Summary is a <button>, which the theme's a.btn rule does not cover.
+.publications ol.bibliography li .links button.expand-btn,
+.projects-list .project-actions button.expand-btn {
+  background: transparent;
+  color: var(--global-text-color);
+  border: 1px solid var(--global-text-color);
+  padding: 0.25rem 1rem;
+  margin-left: 0;
+}
+.publications ol.bibliography li .links .btn,
+.projects-list .project-actions .btn {
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.publications ol.bibliography li .links .btn i,
+.projects-list .project-actions .btn i {
+  margin-right: 0.3rem;
+  font-size: 0.75em;
+  transition: transform 0.2s;
+}
+// Hover: tint + shadow, so the buttons read as clickable.
+.publications ol.bibliography li .links .btn:hover,
+.publications ol.bibliography li .links .btn:focus-visible,
+.projects-list .project-actions .btn:hover,
+.projects-list .project-actions .btn:focus-visible {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+  text-decoration: none;
+}
+// Open: filled with the theme color, and the arrow points up.
+.publications ol.bibliography li .links .btn.is-open,
+.publications ol.bibliography li .links .btn.is-open:hover,
+.publications ol.bibliography li .expandable.is-open .links .expand-btn,
+.publications ol.bibliography li .expandable.is-open .links .expand-btn:hover,
+.projects-list .expandable.is-open .project-actions .expand-btn,
+.projects-list .expandable.is-open .project-actions .expand-btn:hover {
+  color: var(--global-bg-color);
+  border-color: var(--global-theme-color);
+  background-color: var(--global-theme-color);
+}
+.publications ol.bibliography li .links .btn.is-open i,
+.publications ol.bibliography li .expandable.is-open .links .expand-btn i,
+.projects-list .expandable.is-open .project-actions .expand-btn i {
+  transform: rotate(180deg);
+}
+
+.projects-list .project-actions {
+  margin-top: 0.6rem;
+}
+.projects-list li.expandable.is-open .project-actions .expand-btn {
+  color: var(--global-bg-color);
 }
 
 // Experience: projects; ones with an image or details expand below (see "Expandable entries").
@@ -916,19 +958,27 @@ body {
 .expand-collapse {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 999px;
-  background: var(--global-bg-color);
-  font-size: 0.8rem;
-  color: var(--global-text-color-light);
+  margin-top: 1rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--global-text-color);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
-.expand-collapse:hover {
+.expand-collapse i {
+  margin-right: 0.3rem;
+  font-size: 0.75em;
+}
+.expand-collapse:hover,
+.expand-collapse:focus-visible {
   color: var(--global-theme-color);
   border-color: var(--global-theme-color);
+  background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
 }
 @media (max-width: 575.98px) {
   .projects-list > .project {
@@ -1098,6 +1148,55 @@ body {
   margin-top: 0;
   margin-bottom: 0.9rem;
 }
+// Paper summaries and Experience project panels (when written as labelled lists) as a two-column list: section label on the left, its bullets on the right,
+// a thin rule between sections. The Markdown renders as <p><strong>Label</strong></p><ul>…</ul> pairs.
+.post article .paper-detail .paper-facts,
+.post article .project-detail-text:has(> ul) {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  margin-top: 0.4rem;
+}
+.post article .paper-detail .paper-facts > p,
+.post article .project-detail-text:has(> ul) > p,
+.post article .paper-detail .paper-facts > ul,
+.post article .project-detail-text:has(> ul) > ul {
+  margin: 0;
+  padding-top: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post article .paper-detail .paper-facts > :nth-child(-n + 2),
+.post article .project-detail-text:has(> ul) > :nth-child(-n + 2) {
+  border-top: none;
+}
+.post article .paper-detail .paper-facts > p,
+.post article .project-detail-text:has(> ul) > p {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  padding-top: 0.85rem;
+}
+.post article .paper-detail .paper-facts > ul,
+.post article .project-detail-text:has(> ul) > ul {
+  padding-left: 1.1rem;
+}
+@media (max-width: 575.98px) {
+  .post article .paper-detail .paper-facts,
+  .post article .project-detail-text:has(> ul) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post article .paper-detail .paper-facts > ul,
+  .post article .project-detail-text:has(> ul) > ul {
+    border-top: none;
+    padding-top: 0.15rem;
+  }
+  .post article .paper-detail .paper-facts > p:nth-child(n + 2),
+  .post article .project-detail-text:has(> ul) > p:nth-child(n + 2) {
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
 // Diagrams and charts (SVG) are wide: show the whole figure in the thumbnail rather than a crop. Photos keep the crop.
 .expand-thumb img[src$=".svg"] {
   object-fit: contain;
@@ -1132,13 +1231,7 @@ body {
   max-width: 100%;
 }
 
-// Project panels written as labelled bullet lists (same rhythm as the paper summaries).
-.post article .project-detail-text p:has(+ ul) {
-  margin-bottom: 0.2rem;
-}
+// Project panels written as labelled bullet lists: discs (the two-column layout sits with the paper summaries).
 .post article .project-detail-text ul {
-  margin-top: 0;
-  margin-bottom: 0.9rem;
-  padding-left: 1.1rem;
   list-style: disc;
 }

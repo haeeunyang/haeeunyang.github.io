@@ -53,7 +53,7 @@ cv:
         period: Spring 2025 – Fall 2025
         highlights:
           - Supported a research project on regional disparities in healthcare access in Korea.
-          - Built a district-level panel from HIRA and Korea Community Health Survey data (2008–2024), harmonizing administrative boundary changes over time.
+          - Built a district-level panel from HIRA and Korea Community Health Survey data from 2008 to 2024, harmonizing administrative boundary changes over time.
           - Mapped regional gaps between healthcare demand and clinic supply.
 
       - company: Seoul National University
@@ -75,7 +75,6 @@ cv:
         date: 2026-11
         period: Fall 2026
         image: /assets/img/projects/rag-hybrid-retrieval.svg
-        detail_label: View retrieval design & results
         image_caption: "Hybrid retrieval: keyword (BM25) and semantic (multilingual embedding) rankings are fused, and the top 8 passages go to the LLM."
         image_alt: "Diagram of hybrid retrieval. A Korean or English question is searched with BM25 keyword search and with a multilingual embedding model (Qwen3-Embedding-0.6B) over an offline vector index; each returns its top 50 passages. Weighted reciprocal rank fusion scores each passage as 0.7 over 10 plus its BM25 rank plus 1 over 10 plus its vector rank, keeps at most two passages per source, and sends the top 8 to the LLM, which answers with sources. If vector search fails, BM25 alone is used."
         details: |
@@ -83,14 +82,16 @@ cv:
           - Keyword search (BM25) matches exact technical terms but did poorly on Korean questions (recall@8 0.57 vs 0.88 for English).
           - Multilingual embeddings match meaning across languages; BM25 still rescues passages that hinge on a specific term.
 
-          **How the two are combined**
+          **Design**
           - Each method returns its top 50 passages; weighted reciprocal rank fusion scores a passage as 0.7 / (10 + BM25 rank) + 1 / (10 + vector rank).
           - At most two passages per source are kept, and the top 8 go to the LLM. If vector search fails, BM25 alone is used.
           - Three multilingual embedding models and the fusion weights were tuned on a development set; the held-out test set was run once.
 
-          **Results (held-out test, 30 questions, recall@8)**
+          **Results**
+          - Recall@8 on a held-out test set of 30 questions.
           - All questions: 0.699 (BM25) → 0.877 (hybrid).
-          - Korean questions: 0.510 → 0.871; English stayed level (0.889 → 0.883).
+          - Korean questions: 0.510 → 0.871.
+          - English questions: 0.889 → 0.883 (about the same).
 
           **Rerankers**
           - A cross-encoder reranker raised retrieval accuracy on the development set (page@8 0.84 → 0.94), but in LLM answers the share of citations to the correct source rose only from 0.73 to 0.77.
@@ -106,14 +107,24 @@ cv:
         period: Spring 2024
         highlights:
           - Built an image dataset from indoor video and compared four deep learning architectures (CNN, Transformer, ViT, encoder bottleneck) for pose estimation.
-        details: >-
-          Team project (3 members). We built a camera-pose dataset from 2,646 frames of a 7-minute indoor video,
-          reconstructing the floor in RealityCapture with 28 control points (2,580 aligned images), removing noisy
-          poses with DBSCAN, and converting Euler angles to quaternions. Each model takes a single frame and regresses
-          the camera's position and orientation (a quaternion), trained with a PoseNet-style loss (position MSE plus a
-          β-weighted, normalized quaternion term). We compared four architectures: ResNet50 with a linear head,
-          ResNet50 features with Transformer encoders, a Vision Transformer (ViT-B/16), and ResNet50 features
-          compressed by an encoder bottleneck (2048 → 128).
+        details: |
+          **Overview**
+          - Team project with three members.
+          - Each model takes one video frame and predicts the camera's position (x, y, z) and orientation (a quaternion).
+
+          **Data**
+          - 2,646 frames from a 7-minute indoor video
+          - Floor reconstructed in RealityCapture with 28 control points, giving camera poses for 2,580 aligned images
+          - Noisy poses removed with DBSCAN; Euler angles converted to quaternions
+
+          **Models**
+          - ResNet50 with a linear head.
+          - ResNet50 features with Transformer encoders.
+          - Vision Transformer (ViT-B/16).
+          - ResNet50 features compressed by an encoder bottleneck (2048 → 128).
+
+          **Training**
+          - PoseNet-style loss: position MSE plus a β-weighted, normalized quaternion term.
         figures:
           - src: /assets/img/projects/camera-pose-3d-map.jpg
             caption: 3D reconstruction of the floor from the video frames (RealityCapture), used to label each frame's camera pose.
@@ -123,9 +134,6 @@ cv:
             caption: The four models compared. Each maps one video frame to the camera's position and orientation.
             alt: "Diagram of four models that map a 224 by 224 video frame to camera position (x, y, z) and orientation quaternion (w, x, y, z): ResNet50 with a linear head; ResNet50 with two Transformer encoders; a Vision Transformer (ViT-B/16) with linear heads; and ResNet50 with an encoder bottleneck from 2048 to 128 and a regressor. All use position MSE plus a beta-weighted quaternion error."
             wide: true
-        links:
-          - label: Code
-            url: https://github.com/24-1-DL/posereg_team2/blob/main/fin.ipynb
 
       - name: Course–Career Mapping via Data Visualization
         summary: SM-Data Competition, Sookmyung Women's University · Excellence Prize
@@ -133,12 +141,19 @@ cv:
         period: Spring 2024
         highlights:
           - Built a word-cloud system linking coursework to employment outcomes.
-        details: >-
-          Using the university's curriculum data (2020–2023) and graduate employment data (2016–2021), the project
-          linked each course to the major competencies listed in the curriculum, extracted the nouns from those
-          competency descriptions with KoNLPy, and turned the competencies of the courses a graduate took into a word
-          cloud. Given a student ID, the tool draws that graduate's word cloud, so one can see at a glance how their
-          coursework relates to the job they took.
+        details: |
+          **Data**
+          - The university's curriculum data from 2020 to 2023
+          - Graduate employment data from 2016 to 2021
+
+          **Approach**
+          - Each course was linked to the major competencies listed in the curriculum.
+          - Nouns were extracted from the competency descriptions with KoNLPy.
+          - The competencies of the courses a graduate took were turned into a word cloud.
+
+          **Tool**
+          - Given a student ID, the tool draws that graduate's word cloud.
+          - It shows at a glance how a graduate's coursework relates to the job they took.
         figures:
           - src: /assets/img/projects/course-career-wordcloud-it.png
             caption: "Graduate in AI engineering, hired in information and communications: software, development, systems, data (keywords in Korean)."
@@ -146,9 +161,6 @@ cv:
           - src: /assets/img/projects/course-career-wordcloud-finance.png
             caption: "Graduate in German language and culture, hired in finance: financial statements, firms, analysis alongside language and culture (keywords in Korean)."
             alt: Korean word cloud with words meaning communication, German, culture, analysis, financial statements and firm.
-        links:
-          - label: Code
-            url: https://github.com/haeeeeuni/sm_data/blob/main/sm_data_SNOWBALL.ipynb
 
     Awards:
       - title: Graduation Honors for Academic Excellence
@@ -173,9 +185,8 @@ cv:
         summary: Ranked first in department across all class years
 
     # period = the dates shown on the site, written as in the PDF CV (start/end/date are kept for sorting).
-    # Projects are rendered by _pages/experience.md (details / image / figures / links = optional expandable panel,
-    # a figure with wide: true spans the full panel width;
-    # detail_label = optional text for the link that opens it).
+    # Projects are rendered by _pages/experience.md (details / image / figures = optional expandable panel,
+    # a figure with wide: true spans the full panel width).
 
     # Shown on the Education page (rendered with the theme's skills template: name + keywords).
     Coursework:

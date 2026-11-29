@@ -213,15 +213,7 @@
         {{ entry.keywords | split: ',' | join: ' · ' }}
       </div>
     {% endif %}
-    {% if entry.description %}
-      <!-- Site-local addition: one-sentence summary (used for working papers without a public abstract) -->
-      <div class="paper-description">{{ entry.description }}</div>
-    {% endif %}
     {% if pd %}
-      <button class="expand-link" type="button" data-expand aria-expanded="false" aria-controls="{{ pd_panel_id }}">
-        {% assign pd_label = pd.label | default: "View summary, figure &amp; findings" %}<span class="expand-link-label" data-closed="{{ pd_label }}" data-open="Hide summary">{{ pd_label }}</span>
-        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-      </button>
       </div>
       {% if pd.figure %}
         <button class="expand-thumb" type="button" data-expand aria-expanded="false" aria-controls="{{ pd_panel_id }}" aria-label="Show summary of {{ entry.title }}">
@@ -233,16 +225,20 @@
 
     <!-- Links/Buttons -->
     <div class="links">
+      {% if pd %}
+        <!-- Site-local addition: opens the summary panel from _data/paper_details.yml -->
+        <button class="btn btn-sm z-depth-0 expand-btn" type="button" data-expand aria-expanded="false" aria-controls="{{ pd_panel_id }}"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> Summary</button>
+      {% endif %}
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
         </a>
       {% endif %}
       {% if entry.abstract %}
-        <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
+        <a class="abstract btn btn-sm z-depth-0" role="button" aria-expanded="false"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> Abstract</a>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
+        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> DOI</a>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
@@ -251,7 +247,7 @@
         <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0" role="button">HAL</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
+        <a class="bibtex btn btn-sm z-depth-0" role="button" aria-expanded="false"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> Bib</a>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
@@ -315,9 +311,9 @@
               {% if pd.figure_caption %}<figcaption>{{ pd.figure_caption }}</figcaption>{% endif %}
             </figure>
           {% endif %}
-          {{ pd.details | markdownify }}
+          <div class="paper-facts">{{ pd.details | markdownify }}</div>
           <button class="expand-collapse" type="button" aria-controls="{{ pd_panel_id }}">
-            Hide summary <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-up" aria-hidden="true"></i> Hide Summary
           </button>
         </div></div>
       </div>

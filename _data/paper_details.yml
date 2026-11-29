@@ -7,17 +7,17 @@ jung2026interapp:
   figure_alt: "Two bar charts of the change in shopping-app usage in each of the 12 hours after media use. After OTT use the significant bars are all positive (hours 1, 2, 6, 7, 10, 11 and 12), with a cumulative response of about 0.17. After social media use the bars are positive at hours 1, 2, 5, 10, 11 and 12 and negative at hours 7, 8 and 9, with a cumulative response of about 0.11."
   questions: |
     **Research Questions**
-    - RQ1. Is streaming (OTT) use followed by mobile shopping, as social media use is?
-    - RQ2. Do the two differ in how the response unfolds over time?
+    - **RQ1.** Is streaming (OTT) use followed by mobile shopping, as social media use is?
+    - **RQ2.** Do the two differ in how the response unfolds over time?
   details: |
     **Data**
-    - Hourly app-usage logs from 248 members of a Korean consumer panel.
-    - About 31 months from March 2022.
+    - Hourly app-usage logs from 248 members of a Korean consumer panel
+    - From March 2022 to September 2024 (about 31 months)
 
     **Method**
-    - A vector autoregression with 12 hourly lags across six apps.
-    - Focus on a shopping app (Coupang), an OTT service (Tving), and a social media app (Instagram).
-    - Re-estimated by gender and by age cohort.
+    - A vector autoregression with 12 hourly lags across six app categories, each represented by one app: communication (KakaoTalk), finance (Shinhan SOL Pay), shopping (Coupang), social media (Instagram), OTT (Tving), and search (Naver)
+    - Focus on how OTT (Tving) and social media (Instagram) use relate to shopping (Coupang)
+    - Re-estimated by gender and by age cohort
 
     **Findings**
     - Instagram usage is followed by an oscillating response in shopping-app usage: positive within the first two hours, negative around seven to nine hours, and positive again after that.
@@ -40,25 +40,25 @@ cheung2025digital:
   figure_alt: "Research model. Digital activity in year t−1, measured by digital keywords in annual reports, points to firm value in year t, measured by Tobin's Q, labelled H1 (+). Two moderators point to this path from below: the period after COVID-19, labelled H2 (−), and industry, labelled H3 (−)."
   questions: |
     **Research Questions**
-    - RQ1. Is a firm's digital activity reflected in its market value?
-    - RQ2. Does this relationship differ before and after COVID-19, and between the IT and retail industries?
+    - **RQ1.** Is a firm's digital activity reflected in its market value?
+    - **RQ2.** Does this relationship differ before and after COVID-19, and between the IT and retail industries?
   details: |
     **Hypotheses**
-    - H1. Digital activity is positively related to financial performance.
-    - H2. The relationship differs before and after COVID-19.
-    - H3. The relationship differs between the IT and retail industries.
+    - **H1.** Digital activity is positively related to financial performance.
+    - **H2.** The relationship differs before and after COVID-19.
+    - **H3.** The relationship differs between the IT and retail industries.
 
     **Data**
-    - 402 firms listed on KOSPI and KOSDAQ (236 IT, 166 retail), 2016–2023.
+    - 402 firms listed on KOSPI and KOSDAQ (236 IT, 166 retail), from 2016 to 2023
 
     **Method**
-    - Digital activity: the number of digital-related keywords in the business-overview section of each firm's annual report, lagged one year.
-    - Tobin's Q regressed on this measure, with controls for firm size, profitability, leverage, and liquidity.
+    - Digital activity: the number of digital-related keywords in the business-overview section of each firm's annual report, lagged one year
+    - Tobin's Q regressed on this measure, with controls for firm size, profitability, leverage, and liquidity
 
     **Findings**
-    - H1 supported: digital activity is positively associated with Tobin's Q.
-    - H2 supported: the association weakened after COVID-19.
-    - H3 supported: the association is weaker in retail than in IT. In the retail subsample it is not statistically significant.
+    - **H1** supported: digital activity is positively associated with Tobin's Q.
+    - **H2** supported: the association weakened after COVID-19.
+    - **H3** supported: the association is weaker in retail than in IT. In the retail subsample it is not statistically significant.
 
     **Contribution**
     - Measures digital activity from annual-report text.
@@ -77,23 +77,23 @@ yang2026alliances:
   figure_alt: "Research model. New non-equity alliances (count, year t−1) point to hacking breaches (count, year t), labelled H1 (+). R&D alliance (1 if any, year t−1) points down to this path, labelled H2 (−)."
   questions: |
     **Research Questions**
-    - RQ1. Is the number of newly formed non-equity alliances related to subsequent hacking breaches?
-    - RQ2. Does this relationship vary with the presence of an R&D alliance?
+    - **RQ1.** Is the number of newly formed non-equity alliances related to subsequent hacking breaches?
+    - **RQ2.** Does this relationship vary with the presence of an R&D alliance?
   details: |
     **Hypotheses**
-    - H1. Newly formed non-equity alliances are positively associated with subsequent hacking breaches.
-    - H2. R&D alliances weaken this association.
+    - **H1.** Newly formed non-equity alliances are positively associated with subsequent hacking breaches.
+    - **H2.** R&D alliances weaken this association.
 
     **Data**
-    - S&P 500 firm-years, 2006–2025 (9,852 firm-years, 868 firms).
-    - Combines SDC Platinum, Privacy Rights Clearinghouse, and Compustat.
+    - S&P 500 firm-years from 2006 to 2025 (9,852 firm-years, 868 firms)
+    - Combines SDC Platinum, Privacy Rights Clearinghouse, and Compustat
 
     **Method**
-    - Poisson pseudo-maximum likelihood (PPML) with firm or industry fixed effects.
+    - Poisson pseudo-maximum likelihood (PPML) with firm or industry fixed effects
 
     **Findings**
-    - H1 not supported: the number of new alliances is not significantly related to hacking breaches.
-    - H2 supported: the interaction with R&D alliance is negative and significant, also in the full Compustat sample.
+    - **H1** not supported: the number of new alliances is not significantly related to hacking breaches.
+    - **H2** supported: the interaction with R&D alliance is negative and significant, also in the full Compustat sample.
 
     **Contribution**
     - Extends research on interfirm relationships and cybersecurity to non-equity alliances across industries and partner types.
