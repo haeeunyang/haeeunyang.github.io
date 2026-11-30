@@ -35,7 +35,7 @@ What I enjoy most is measurement: turning unstructured data into variables for c
   <h2 class="research-interests-title">Research Interests</h2>
   <ul class="interest-cards interest-cards--topics">
     <li>
-      <strong>Cybersecurity, Privacy, and Information Risk</strong>
+      <strong>Cybersecurity and Privacy</strong>
       <span>Organizational and governance factors behind corporate cyber risk, information security practices, and how security incidents shape stakeholder and user behavior.</span>
     </li>
     <li>
@@ -50,9 +50,9 @@ What I enjoy most is measurement: turning unstructured data into variables for c
   <div class="interest-methods">
     <span class="interest-methods-label">Methods</span>
     <ul class="method-chips">
-      <li>Empirical econometrics</li>
+      <li>Applied econometrics</li>
       <li>Causal inference</li>
-      <li>Econometrics at the intersection with machine learning</li>
+      <li>Machine learning for econometrics</li>
       <li>Unstructured text analysis</li>
     </ul>
   </div>

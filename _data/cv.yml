@@ -46,6 +46,14 @@ cv:
         highlights:
           - Matched patent assignee records to firm names using large language models (LLMs).
 
+      - company: '<a href="https://gsb.snu.ac.kr/en/faculty?major=1&idx=2921" target="_blank" rel="noopener">Prof. Wooje Cho</a>, Information Systems · Seoul&nbsp;National&nbsp;University'
+        position: Research Assistant
+        start_date: 2025-06
+        end_date: 2025-08
+        period: Summer 2025
+        highlights:
+          - Conducted case studies and literature reviews for a synergy management seminar.
+
       - company: '<a href="https://gsb.snu.ac.kr/en/faculty?major=4&idx=13141" target="_blank" rel="noopener">Prof. Taewoo Lee</a>, Operations Management · Seoul&nbsp;National&nbsp;University'
         position: Research Assistant
         start_date: 2025-03
@@ -97,9 +105,9 @@ cv:
           - A cross-encoder reranker raised retrieval accuracy on the development set (page@8 0.84 → 0.94), but in LLM answers the share of citations to the correct source rose only from 0.73 to 0.77.
           - Retrieval metrics alone overstate the gain, so answers were measured separately.
         highlights:
-          - Built hybrid retrieval (multilingual embeddings + BM25, weighted rank fusion) for a Korean–English chatbot on power-plant engineering literature.
+          - Built hybrid retrieval combining BM25 and Qwen3 embeddings with weighted rank fusion for a Korean–English chatbot on power-plant engineering literature.
           - Evaluated embedding models and rerankers; retrieval gains overstated answer-quality gains.
-          - Mentored and taught student teams.
+          - Served as a mentor to students participating in the project.
 
       - name: Camera Pose Regression with Deep Learning
         summary: Deep Learning course, Sookmyung Women's University
@@ -177,12 +185,13 @@ cv:
         date: 2023-12
         period: Fall 2023
         awarder: Sookmyung Women's University
+        summary: Top GPA in class year
 
       - title: Highest Academic Honors (with Full-Tuition Scholarship)
         date: 2023-06
         period: Spring 2023
         awarder: Sookmyung Women's University
-        summary: Ranked first in department across all class years
+        summary: Top GPA across all class years
 
     # period = the dates shown on the site, written as in the PDF CV (start/end/date are kept for sorting).
     # Projects are rendered by _pages/experience.md (details / image / figures = optional expandable panel,

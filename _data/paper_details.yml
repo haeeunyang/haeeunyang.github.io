@@ -13,10 +13,11 @@ jung2026interapp:
     **Data**
     - Hourly app-usage logs from 248 members of a Korean consumer panel
     - From March 2022 to September 2024 (about 31 months)
+    - Aggregated into hourly time series (18,371 hours)
 
     **Method**
     - A vector autoregression with 12 hourly lags across six app categories, each represented by one app: communication (KakaoTalk), finance (Shinhan SOL Pay), shopping (Coupang), social media (Instagram), OTT (Tving), and search (Naver)
-    - Focus on how OTT (Tving) and social media (Instagram) use relate to shopping (Coupang)
+    - Impulse responses trace how OTT (Tving) and social media (Instagram) use spill over to shopping (Coupang)
     - Re-estimated by gender and by age cohort
 
     **Findings**
@@ -50,10 +51,12 @@ cheung2025digital:
 
     **Data**
     - 402 firms listed on KOSPI and KOSDAQ (236 IT, 166 retail), from 2016 to 2023
+    - 2,341 firm-years
 
     **Method**
     - Digital activity: the number of digital-related keywords in the business-overview section of each firm's annual report, lagged one year
     - Tobin's Q regressed on this measure, with controls for firm size, profitability, leverage, and liquidity
+    - Industry and year fixed effects
 
     **Findings**
     - **H1** supported: digital activity is positively associated with Tobin's Q.
@@ -87,6 +90,7 @@ yang2026alliances:
     **Data**
     - S&P 500 firm-years from 2006 to 2025 (9,852 firm-years, 868 firms)
     - Combines SDC Platinum, Privacy Rights Clearinghouse, and Compustat
+    - 30,880 alliances and 99,613 breach records matched to firms, using LLM-verified fuzzy name matching
 
     **Method**
     - Poisson pseudo-maximum likelihood (PPML) with firm or industry fixed effects
