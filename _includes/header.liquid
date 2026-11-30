@@ -5,10 +5,10 @@
       {% comment %} Site-local: show the name on every page, the home page included (theme hides it there). {% endcomment %}
       {% if true %}
         <a class="navbar-brand title" href="{{ site.baseurl }}/">
-          {%- comment -%} Site override: the whole name in one weight (the theme bolds only the first name). {%- endcomment -%}
+          {%- comment -%} Site override: the name in the same serif as the About page title, first name slightly heavier. {%- endcomment -%}
           {% if site.title == 'blank' %}
             <span class="brand-name">
-              {{- site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name -}}
+              <span class="brand-first">{{- site.first_name -}}</span>{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name -}}
             </span>
           {% else %}
             <span class="brand-name">{{- site.title -}}</span>

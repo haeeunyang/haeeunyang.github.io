@@ -268,7 +268,10 @@ html[data-theme-setting="light"] {
 }
 
 // Site-local addition: smaller profile photo (about the height of the bio) with contact buttons under it.
+// Above the bio paragraphs, which otherwise overlap the floated photo and swallow clicks on the buttons.
 .post .profile {
+  position: relative;
+  z-index: 1;
   width: 16rem;
 }
 .post .profile .more-info {
@@ -312,7 +315,7 @@ html[data-theme-setting="light"] {
 
 // Site-local addition: navbar.
 // Opaque violet band; the scroll progress bar sits under it.
-// Violet band with white text, in both light and dark mode.
+// Violet band with white text in light mode; in dark mode a dark band that matches the page, with a thin rule under it.
 #navbar {
   --navbar-band: #48057a;
   background-color: var(--navbar-band) !important; // opaque, so the page behind does not tint it
@@ -336,9 +339,13 @@ html[data-theme-setting="light"] {
   padding-bottom: 0.85rem;
 }
 #navbar .navbar-brand .brand-name {
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif; // same as $serif (defined further down)
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+#navbar .navbar-brand .brand-first {
+  font-weight: 600;
 }
 #navbar .nav-link {
   font-size: 1.02rem;
@@ -1234,4 +1241,149 @@ body {
 // Project panels written as labelled bullet lists: discs (the two-column layout sits with the paper summaries).
 .post article .project-detail-text ul {
   list-style: disc;
+}
+
+// About: research interests as a two-column list, like the paper summaries: label on the left, items on the right, thin rules between.
+.research-interests .interest-table {
+  display: grid;
+  grid-template-columns: 9.75rem minmax(0, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.research-interests .interest-table dt {
+  padding-right: 1.25rem !important;
+}
+.research-interests .interest-table dt,
+.research-interests .interest-table dd {
+  margin: 0;
+  padding: 0.9rem 0;
+}
+.research-interests .interest-table dt:nth-of-type(n + 2),
+.research-interests .interest-table dd:nth-of-type(n + 2) {
+  border-top: 1px solid var(--global-divider-color);
+}
+.research-interests .interest-table dt {
+  padding-top: 1.05rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+}
+.research-interests .interest-topics,
+.research-interests .interest-methods-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.research-interests .interest-topics li + li {
+  margin-top: 0.75rem;
+}
+.research-interests .interest-topics strong {
+  display: block;
+  font-weight: 600;
+}
+.research-interests .interest-topics span {
+  display: block;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--global-text-color) 75%, var(--global-bg-color));
+}
+// Methods on one line, separated by middle dots.
+.research-interests .interest-methods-list li {
+  display: inline;
+}
+.research-interests .interest-methods-list li + li::before {
+  content: "·";
+  margin: 0 0.55rem;
+  color: var(--global-text-color-light);
+}
+@media (max-width: 575.98px) {
+  .research-interests .interest-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .research-interests .interest-table dd {
+    padding-top: 0.2rem;
+  }
+  .research-interests .interest-table dd:nth-of-type(n + 2) {
+    border-top: none;
+  }
+  // Phones: one method per line, no separators.
+  .research-interests .interest-methods-list li {
+    display: block;
+  }
+  .research-interests .interest-methods-list li + li::before {
+    content: none;
+  }
+}
+
+// Navbar in dark mode: a dark band instead of the violet one.
+html[data-theme="dark"] #navbar {
+  --navbar-band: #232226;
+  border-bottom: 1px solid var(--global-divider-color);
+  box-shadow: none;
+}
+html[data-theme="dark"] #navbar .nav-item.active > .nav-link {
+  text-decoration-color: var(--global-theme-color);
+}
+
+// Body text justified on every page (both edges flush, as in a word processor); words are never split with hyphens,
+// only the spaces widen. Phones keep ragged-right text: on a narrow column justification leaves large holes between words.
+@media (min-width: 576px) {
+  .post article p,
+  .post article li,
+  .post article dd,
+  .post article .interest-topics span {
+    text-align: justify;
+  }
+  // Short or structured lines stay left-aligned: titles, bylines, venues, buttons, labels.
+  .post article .presentations p,
+  .post article .paper-facts > p,
+  .post article .project-detail-text > p,
+  .post article .interest-table dt,
+  .post article .interest-methods-list li,
+  .post article .links,
+  .post article .keywords,
+  .post article .expand-caption,
+  .post article figcaption {
+    text-align: left;
+  }
+}
+
+// Paper titles: both edges flush when a title runs to two lines, as in the PDF CV.
+@media (min-width: 576px) {
+  .publications ol.bibliography li .title {
+    text-align: justify;
+  }
+}
+
+// Dates and locations: a fixed-width column flush with the right edge, every line right-aligned, as in the PDF CV
+// (the theme's shrink-to-fit column mixed left- and right-aligned lines).
+@media (min-width: 576px) {
+  .cv .list-group-item > .row > .date-column,
+  .cv .list-group-item > .row > div:first-child {
+    flex: 0 0 11.5rem;
+    width: 11.5rem;
+    text-align: right;
+  }
+  .cv .list-group-item > .row > div:first-child .table-cv {
+    width: 100%;
+  }
+  .cv .list-group-item > .row > div:first-child .table-cv td {
+    text-align: right !important;
+  }
+  .cv .list-group-item > .row > div:first-child .location {
+    text-align: right !important;
+  }
+  .project-date {
+    text-align: right;
+  }
+}
+
+// About: each bio paragraph keeps one width beside the photo, so a last line never runs out under it.
+@media (min-width: 576px) {
+  .post article > .clearfix > p {
+    overflow: hidden;
+  }
 }

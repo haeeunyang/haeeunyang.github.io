@@ -70,7 +70,7 @@ cv:
         end_date: 2026-06
         period: Spring 2025 – Spring 2026
         highlights:
-          - Served as lab TA for hands-on HTML and MySQL sessions, guiding students through web page and database exercises.
+          - Served as lab TA for hands-on HTML and MySQL sessions.
 
       - company: Seoul National University
         position: Teaching Assistant, Synergy Management and Network Analysis (Executive MBA)
@@ -104,17 +104,11 @@ cv:
           **Rerankers**
           - A cross-encoder reranker raised retrieval accuracy on the development set (page@8 0.84 → 0.94), but in LLM answers the share of citations to the correct source rose only from 0.73 to 0.77.
           - Retrieval metrics alone overstate the gain, so answers were measured separately.
-        highlights:
-          - Built hybrid retrieval combining BM25 and Qwen3 embeddings with weighted rank fusion for a Korean–English chatbot on power-plant engineering literature.
-          - Evaluated embedding models and rerankers; retrieval gains overstated answer-quality gains.
-          - Served as a mentor to students participating in the project.
 
       - name: Camera Pose Regression with Deep Learning
         summary: Deep Learning course, Sookmyung Women's University
         date: 2024-06
         period: Spring 2024
-        highlights:
-          - Built an image dataset from indoor video and compared four deep learning architectures (CNN, Transformer, ViT, encoder bottleneck) for pose estimation.
         details: |
           **Overview**
           - Team project with three members.
@@ -147,8 +141,6 @@ cv:
         summary: SM-Data Competition, Sookmyung Women's University · Excellence Prize
         date: 2024-05
         period: Spring 2024
-        highlights:
-          - Built a word-cloud system linking coursework to employment outcomes.
         details: |
           **Data**
           - The university's curriculum data from 2020 to 2023
