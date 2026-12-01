@@ -7,7 +7,7 @@ subtitle: M.S. Student in Management Information Systems · <a href='https://gsb
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: true
+  image_circular: false
   more_info: >
     <div class="profile-links">
       <a class="profile-btn" href="mailto:yanghe@snu.ac.kr"><i class="fa-solid fa-envelope"></i> Email</a>

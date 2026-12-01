@@ -274,6 +274,20 @@ html[data-theme-setting="light"] {
   z-index: 1;
   width: 16rem;
 }
+// Photo as a portrait with rounded corners (not a circle).
+.post .profile img {
+  border-radius: 12px;
+}
+// The section after the bio starts below the photo and its buttons, never beside them.
+.research-interests {
+  clear: both;
+}
+// More room between the bio text and the photo on wide screens.
+@media (min-width: 576px) {
+  .post .profile.float-right {
+    margin-left: 2.5rem !important;
+  }
+}
 .post .profile .more-info {
   font-family: inherit;
 }
