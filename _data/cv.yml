@@ -4,10 +4,6 @@ cv:
   email: yanghe@snu.ac.kr
   image: ""
 
-  social_networks:
-    - network: GitHub
-      username: haeeeeuni
-
   sections:
     Education:
       # The theme shows studyType as the bold title, so the school name goes there; the degree goes in institution.

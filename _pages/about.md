@@ -11,7 +11,6 @@ profile:
   more_info: >
     <div class="profile-links">
       <a class="profile-btn" href="mailto:yanghe@snu.ac.kr"><i class="fa-solid fa-envelope"></i> Email</a>
-      <a class="profile-btn" href="https://github.com/haeeeeuni" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
       <a class="profile-btn" href="/cv/"><i class="fa-solid fa-file-lines"></i> CV</a>
     </div>
 
