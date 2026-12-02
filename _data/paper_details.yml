@@ -100,12 +100,12 @@ yang2026alliances:
     - **H2** supported: the interaction with R&D alliance is negative and significant, also in the full Compustat sample.
 
     **Contribution**
-    - Extends research on interfirm relationships and cybersecurity to non-equity alliances across industries and partner types.
-    - Shows that the alliance–breach relationship depends on what partners do together, not only on how many alliances a firm forms.
+    - Integrates transaction cost economics (TCE) with a complexity perspective to explain how non-equity alliances can increase breaches, and uses appropriation hazards to explain why R&D alliances mitigate this risk.
+    - Shows that the alliance–breach relationship depends on the function of the alliance (R&D vs. non-R&D).
+    - In practice, alliance-related security risk should be assessed by alliance function and safeguards, not simply by the number of alliances.
 
     **Limitation**
-    - The R&D alliance indicator does not measure safeguards directly.
-    - Only newly formed alliances are counted, not all active ones.
+    - Firms' security capabilities and their changes are not directly measured, which may explain the null result for H1.
 
     **Future research**
     - Text analysis of 10-K cybersecurity disclosures to measure safeguards before and after R&D alliances.
