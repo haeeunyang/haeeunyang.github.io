@@ -38,7 +38,7 @@ jung2026interapp:
 cheung2025digital:
   figure: /assets/img/papers/fig_digital_activity.svg
   figure_caption: Signs show estimated directions.
-  figure_alt: "Research model. Digital activity in year t−1, measured by digital keywords in annual reports, points to firm value in year t, measured by Tobin's Q, labelled H1 (+). Two moderators point to this path from below: the period after COVID-19, labelled H2 (−), and industry, labelled H3 (−)."
+  figure_alt: "Research model. Digital activity in year t−1, measured by digital keywords in annual reports, points to firm value in year t, measured by Tobin's Q, labelled H1 (+). Two moderators point to this path from below: the period after COVID-19, labelled H2 (−), and industry, retail compared with IT, labelled H3 (−)."
   questions: |
     **Research Questions**
     - **RQ1.** Is a firm's digital activity reflected in its market value?
